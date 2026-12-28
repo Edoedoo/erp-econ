@@ -2,9 +2,10 @@
   position: relative;
   overflow-x: hidden;
   overflow-y: auto;
-  min-height: 100vh;
+  height: 100vh;
+  padding-bottom: 10vh;
 }
 
-.workspace-section::-webkit-scrollbar {
+/* .workspace-section::-webkit-scrollbar {
   display: none;
-}
+} */

@@ -35,14 +35,14 @@
   position: absolute;
   bottom: -12px;
   left: 50%;
-  transform: translateX(-50%);
+  /* transform: translateX(-50%); */
 
   border-width: 6px;
   border-style: solid;
   border-color: var(--color-bg-card) transparent transparent transparent;
 }
 
-.rudra-cursor {
+/* .rudra-cursor {
   animation: blink 1s infinite;
 }
 
@@ -70,4 +70,4 @@
   75% {
     opacity: 0;
   }
-}
+} */

@@ -4,63 +4,65 @@ import HeaderSection from "./HeaderSection/HeaderSection";
 import NavbarSection from "./NavbarSection/NavbarSection";
 import WorkspaceSection from "./WorkspaceSection/WorkspaceSection";
 
-export default function RootLayout({ module }) {
-  const [showDropdown, setShowDropdown] = useState(null);
-  const wrapperRef = useRef(null);
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      module.actDropdownOutside(e, wrapperRef, setShowDropdown);
-    };
-
-    document.addEventListener("click", handleClickOutside);
-
-    return () => {
-      document.removeEventListener("click", handleClickOutside);
-    };
-  }, [module]);
-
-  const ui = module?.payload?.ui || {};
-
-  const core = module?.payload?.core || {};
-
+export default function RootLayout({
+  // module,
+  // headerUi,
+  // navbarUi,
+  // workspaceUi,
+  // headerCore,
+  // navbarCore,
+  // workspaceCore,
+  // vt,
+  // vtDefault,
+  // actDropdown,
+  layout,
+  // layoutComponent,
+}) {
+  const [showSelected, setShowSelected] = useState({ item: [] });
+  // const ui = module?.payload?.ui || {};
+  // const core = module?.payload?.core || {};
   return (
     <>
-      {ui.header && (
+      {/* {layout.header && (
         <HeaderSection
-          vt={module.vt}
-          vtDefault={module.vtDefault}
-          dataUi={ui.header}
-          headerLeft={ui.header.left}
-          headerCenter={ui.header.center}
-          headerRight={ui.header.right}
-          showDropdown={showDropdown}
-          setShowDropdown={setShowDropdown}
-          wrapperRef={wrapperRef}
+        vt={vt}
+        vtDefault={vtDefault}
+        headerLeft={
+          headerUi.left.charAt(1).toUpperCase() + headerUi.left.slice(2)
+        }
+        headerCenter={headerUi.center}
+        headerRight={headerUi.right}
+        actDropdown={actDropdown}
+        actDropdownOutside={module.actDropdownOutside}
+        goPath={ui.header.goPath}
         />
-      )}
-
-      {ui.navbar && (
+      )} */}
+      {layout.navbar && (
         <NavbarSection
-          vt={module.vt}
-          vtDefault={module.vtDefault}
-          dataUi={ui.navbar}
-          showDropdown={showDropdown}
-          setShowDropdown={setShowDropdown}
-          wrapperRef={wrapperRef}
+        // vt={vt}
+        // vtDefault={vtDefault}
+        // dataUi={ui.navbar}
+        // view={ui.navbar.viewInventory}
+        // actDropdown={actDropdown}
+        // actDropdownOutside={module.actDropdownOutside}
+        // showSelected={showSelected}
+        // dataCore={navbarCore}
         />
       )}
 
-      {ui.workspace && (
+      {/* {layout.workspace && (
         <WorkspaceSection
-          vt={module.vt}
-          vtDefault={module.vtDefault}
-          dataUi={ui.workspace}
-          actDropdown={module.actDropdown}
-          showDropdown={showDropdown}
-          setShowDropdown={setShowDropdown}
-          wrapperRef={wrapperRef}
+        vt={vt}
+        vtDefault={vtDefault}
+        dataUi={ui.workspace}
+        dataCore={workspaceCore}
+        actDropdown={actDropdown}
+        selected={ui.navbar === undefined ? "" : ui.navbar.selected}
+        actSelected={module.actSelected}
+        showSelected={showSelected}
+        setShowSelected={setShowSelected}
         />
-      )}
+      )} */}
     </>
   );
 }

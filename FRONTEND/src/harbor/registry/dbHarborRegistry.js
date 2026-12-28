@@ -1,2 +1,2 @@
-
-export const dbHarborRegistry = []
+export const dbHarborRegistry = [];
+export const dbHarborRegistryCore = [];

@@ -1,7 +1,11 @@
-import { initUi } from "../ui/init";
-
+import { initCoreDashboard } from "../core/init";
+import { initUiDashboard } from "../ui/init";
 
 export const inventaryDashboardDefault = {
-    ui: initUi,
-    core: {}
-}
+  ui: initUiDashboard,
+  core: {},
+};
+
+export const inventaryDashboardCore = {
+  core: initCoreDashboard,
+};

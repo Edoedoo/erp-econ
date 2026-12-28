@@ -1,4 +1,4 @@
-function Kanban() {
+function Kanban({ dataCore }) {
   return <div>ini kanban</div>;
 }
 

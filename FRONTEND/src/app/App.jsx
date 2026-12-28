@@ -1,47 +1,92 @@
-import { useEffect, useState } from "react"
-import RootLayout from "./RootLayout/RootLayout"
-import NotFound from "./ErrorSystem/404page.jsx/404page"
+import { useEffect, useState } from "react";
+import NotFound from "./ErrorSystem/404page.jsx/404page";
 
-import { initHarbor } from "../harbor/init"
+import { engineLayoutHarbor, engineGoPath } from "../harbor/engine";
+import HeaderSection from "./RootLayout/HeaderSection/HeaderSection";
+import NavbarSection from "./RootLayout/NavbarSection/NavbarSection";
+import WorkspaceSection from "./RootLayout/WorkspaceSection/WorkspaceSection";
+
+import { params } from "../helper/paramsQuery";
 
 function App() {
-  const [, setRender] = useState(0)
-
+  const [, setRender] = useState(0);
   useEffect(() => {
-    return initHarbor().subscribe(() => {
-      setRender(prev => prev + 1)
-    })
-  }, [])
+    const unsubscribeLayout = engineLayoutHarbor().subscribe(() => {
+      setRender((prev) => prev + 1);
+    });
+    const unsubscribePath = engineGoPath().subscribe(() => {
+      setRender((prev) => prev + 1);
+    });
 
-  const harbor = initHarbor().getState()
+    return () => {
+      unsubscribeLayout();
+      unsubscribePath();
+    };
+  }, []);
 
-  if (!harbor.activeModule) {
-    console.warn("module path no registry")
+  const layout = engineLayoutHarbor()?.getState();
+  const goPath = engineGoPath()?.getState();
+  const viewType = params.vt() === null ? layout.vtDefault : params.vt();
+
+  if (layout.layout === null) {
+    console.warn("layout no registry");
+    return (
+      <NotFound
+        error="404"
+        code="Not Found"
+        message="maaf, layout tidak ada"
+        member="bayu"
+      />
+    );
+  }
+  if (!layout) {
+    console.warn("layout no registry");
+    return (
+      <NotFound
+        error="404"
+        code="Not Found"
+        message="maaf, layout tidak ada"
+        member="bayu"
+      />
+    );
+  }
+  if (Object.keys(layout).length === 0) {
+    console.warn("module no registry");
     return (
       <NotFound
         error="404"
         code="Not Found"
         message="Maaf, halaman yang Anda cari mungkin sudah dihapus, diubah namanya, atau tidak tersedia untuk sementara"
+        member="laras"
       />
-    )
+    );
   }
-
-  if (harbor.activeModule.payload === null) {
-    console.warn("payload undefined, null or crash")
-    return <NotFound
-      error="204"
-      code="No Content"
-      message="Data tidak ditemukan"
-    />
-  }
-
-
   return (
-    <RootLayout
-      module={harbor.activeModule}
-    />
-  )
-
+    <>
+      {layout.layout.header && (
+        <HeaderSection
+          layout={layout.layout}
+          goPath={goPath}
+          module={layout.module}
+        />
+      )}
+      {layout.layout.navbar && (
+        <NavbarSection
+          goPath={goPath}
+          title={layout.title}
+          layout={layout.layout}
+          vt={viewType}
+        />
+      )}
+      {layout.layout.workspace && (
+        <WorkspaceSection
+          vt={params.vt()}
+          vtDefault={layout.vtDefault}
+          goPath={goPath}
+        />
+      )}
+    </>
+  );
 }
 
-export default App
+export default App;

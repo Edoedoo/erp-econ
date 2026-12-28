@@ -1,0 +1,200 @@
+export const componentTheadWorkspace = [
+  { key: "uom", label: "Unit of Measure" },
+  { key: "category", label: "Category" },
+  { key: "type", label: "Type" },
+  { key: "ratio", label: "Ratio" },
+  { key: "description", label: "Description" },
+];
+
+export const componentDataWorkspace = [
+  {
+    id: "uom-001",
+    uom: "Units",
+    category: "Unit",
+    type: "reference",
+    ratio: 1,
+  },
+  {
+    id: "uom-002",
+    uom: "Pcs",
+    category: "Unit",
+    type: "equal",
+    ratio: 1,
+  },
+  {
+    id: "uom-003",
+    uom: "Dozens",
+    category: "Unit",
+    type: "bigger",
+    ratio: 12,
+  },
+  {
+    id: "uom-004",
+    uom: "Half Dozen",
+    category: "Unit",
+    type: "bigger",
+    ratio: 6,
+  },
+
+  // Weight
+  {
+    id: "uom-005",
+    uom: "g",
+    category: "Weight",
+    type: "reference",
+    ratio: 1,
+  },
+  {
+    id: "uom-006",
+    uom: "mg",
+    category: "Weight",
+    type: "smaller",
+    ratio: 1000,
+  },
+  {
+    id: "uom-007",
+    uom: "kg",
+    category: "Weight",
+    type: "bigger",
+    ratio: 1000,
+  },
+  {
+    id: "uom-008",
+    uom: "Ton",
+    category: "Weight",
+    type: "bigger",
+    ratio: 1000000,
+  },
+
+  // Working Time
+  {
+    id: "uom-009",
+    uom: "Days",
+    category: "Working Time",
+    type: "reference",
+    ratio: 1,
+  },
+  {
+    id: "uom-010",
+    uom: "Hours",
+    category: "Working Time",
+    type: "smaller",
+    ratio: 24,
+  },
+  {
+    id: "uom-011",
+    uom: "Minutes",
+    category: "Working Time",
+    type: "smaller",
+    ratio: 1440,
+  },
+  {
+    id: "uom-012",
+    uom: "Seconds",
+    category: "Working Time",
+    type: "smaller",
+    ratio: 86400,
+  },
+  {
+    id: "uom-013",
+    uom: "Weeks",
+    category: "Working Time",
+    type: "bigger",
+    ratio: 7,
+  },
+
+  // Length
+  {
+    id: "uom-014",
+    uom: "m",
+    category: "Length",
+    type: "reference",
+    ratio: 1,
+  },
+  {
+    id: "uom-015",
+    uom: "mm",
+    category: "Length",
+    type: "smaller",
+    ratio: 1000,
+  },
+  {
+    id: "uom-016",
+    uom: "cm",
+    category: "Length",
+    type: "smaller",
+    ratio: 100,
+  },
+  {
+    id: "uom-017",
+    uom: "km",
+    category: "Length",
+    type: "bigger",
+    ratio: 1000,
+  },
+  {
+    id: "uom-018",
+    uom: "in",
+    category: "Length",
+    type: "smaller",
+    ratio: 39.3701,
+  },
+  {
+    id: "uom-019",
+    uom: "ft",
+    category: "Length",
+    type: "smaller",
+    ratio: 3.28084,
+  },
+  {
+    id: "uom-020",
+    uom: "yd",
+    category: "Length",
+    type: "smaller",
+    ratio: 1.09361,
+  },
+
+  // Volume
+  {
+    id: "uom-021",
+    uom: "mL",
+    category: "Volume",
+    type: "reference",
+    ratio: 1,
+  },
+  {
+    id: "uom-022",
+    uom: "L",
+    category: "Volume",
+    type: "bigger",
+    ratio: 1000,
+  },
+  {
+    id: "uom-023",
+    uom: "cm³",
+    category: "Volume",
+    type: "equal",
+    ratio: 1,
+  },
+  {
+    id: "uom-024",
+    uom: "m³",
+    category: "Volume",
+    type: "bigger",
+    ratio: 1000000,
+  },
+  {
+    id: "uom-025",
+    uom: "US Gallon",
+    category: "Volume",
+    type: "bigger",
+    ratio: 3785.411784,
+  },
+  {
+    id: "uom-026",
+    uom: "US Quart",
+    category: "Volume",
+    type: "bigger",
+    ratio: 946.352946,
+  },
+];

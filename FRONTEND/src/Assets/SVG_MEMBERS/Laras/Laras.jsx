@@ -34,65 +34,143 @@ export default function Laras({ message, size = 140 }) {
   }, [finalMessage]);
 
   // blink (SATU-SATUNYA ANIMASI)
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setBlink(true);
-      setTimeout(() => setBlink(false), 120);
-    }, 2600);
+  // useEffect(() => {
+  //   const interval = setInterval(() => {
+  //     setBlink(true);
+  //     setTimeout(() => setBlink(false), 120);
+  //   }, 2600);
 
-    return () => clearInterval(interval);
-  }, []);
+  //   return () => clearInterval(interval);
+  // }, []);
 
   return (
     <div className="laras-wrapper">
       <div className="laras-robot">
-
         <svg width={size} viewBox="0 0 160 140">
-
           <defs>
-            <pattern id="batikPatternL" patternUnits="userSpaceOnUse" width="12" height="12">
+            <pattern
+              id="batikPatternL"
+              patternUnits="userSpaceOnUse"
+              width="12"
+              height="12"
+            >
               <rect width="12" height="12" fill="var(--laras-accent)" />
-              <path d="M0 12 L12 0 M-6 12 L6 0 M6 12 L18 0"
-                stroke="rgba(0,0,0,0.15)" strokeWidth="2" />
+              <path
+                d="M0 12 L12 0 M-6 12 L6 0 M6 12 L18 0"
+                stroke="rgba(0,0,0,0.15)"
+                strokeWidth="2"
+              />
               <circle cx="6" cy="6" r="1.5" fill="rgba(255,255,255,0.25)" />
             </pattern>
-            <pattern id="paternHelmL" patternUnits="userSpaceOnUse" width="12" height="12">
+            <pattern
+              id="paternHelmL"
+              patternUnits="userSpaceOnUse"
+              width="12"
+              height="12"
+            >
               <rect width="12" height="12" fill="#ffffff" />
-              <path d="M0 12 L12 0 M-6 12 L6 0 M6 12 L18 0"
-                stroke="rgba(0,0,0,0.15)" strokeWidth="2" />
+              <path
+                d="M0 12 L12 0 M-6 12 L6 0 M6 12 L18 0"
+                stroke="rgba(0,0,0,0.15)"
+                strokeWidth="2"
+              />
               <circle cx="6" cy="6" r="1.5" fill="rgba(255,255,255,0.25)" />
             </pattern>
 
-            <filter id="larasShadow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="3" stdDeviation="3" floodColor="rgba(0,0,0,0.25)" />
+            <filter
+              id="larasShadow"
+              x="-20%"
+              y="-20%"
+              width="140%"
+              height="140%"
+            >
+              <feDropShadow
+                dx="0"
+                dy="3"
+                stdDeviation="3"
+                floodColor="rgba(0,0,0,0.25)"
+              />
             </filter>
           </defs>
 
           {/* HELM */}
-          <rect x="22" y="20" width="116" height="92" rx="64"
-            fill="url(#batikPatternL)" filter="url(#larasShadow)" />
-          <rect x="22" y="50" width="116" height="62" rx="34"
-            fill="#ffffff"  />
+          <rect
+            x="22"
+            y="20"
+            width="116"
+            height="92"
+            rx="64"
+            fill="url(#batikPatternL)"
+            filter="url(#larasShadow)"
+          />
+          <rect x="22" y="50" width="116" height="62" rx="34" fill="#ffffff" />
 
           {/* EAR */}
-          <rect x="18" y="65" width="10" height="28" rx="5" fill="var(--laras-primary)" />
-          <rect x="132" y="65" width="10" height="28" rx="5" fill="var(--laras-primary)" />
+          <rect
+            x="18"
+            y="65"
+            width="10"
+            height="28"
+            rx="5"
+            fill="var(--laras-primary)"
+          />
+          <rect
+            x="132"
+            y="65"
+            width="10"
+            height="28"
+            rx="5"
+            fill="var(--laras-primary)"
+          />
 
           {/* HEADBAND */}
-          <rect x="100" y="12" width="24" height="30" rx="12"
-            fill="url(#batikPatternL)" />
-
+          <rect
+            x="100"
+            y="12"
+            width="24"
+            height="30"
+            rx="12"
+            fill="url(#batikPatternL)"
+          />
 
           {/* FACE */}
-          <rect x="40" y="53" width="80" height="52" rx="18" fill="var(--laras-primary)" />
-          <rect x="40" y="48" width="80" height="52"
-            rx="18" fill="var(--laras-primary)" opacity="0.06" />
-            
+          <rect
+            x="40"
+            y="53"
+            width="80"
+            height="52"
+            rx="18"
+            fill="var(--laras-primary)"
+          />
+          <rect
+            x="40"
+            y="48"
+            width="80"
+            height="52"
+            rx="18"
+            fill="var(--laras-primary)"
+            opacity="0.06"
+          />
+
           {/* EYES ONLY */}
           {blink ? (
             <>
-              <line x1="58" y1="72" x2="80" y2="72" stroke="var(--laras-accent)" strokeWidth="3" />
-              <line x1="80" y1="72" x2="102" y2="72" stroke="var(--laras-accent)" strokeWidth="3" />
+              <line
+                x1="58"
+                y1="72"
+                x2="80"
+                y2="72"
+                stroke="var(--laras-accent)"
+                strokeWidth="3"
+              />
+              <line
+                x1="80"
+                y1="72"
+                x2="102"
+                y2="72"
+                stroke="var(--laras-accent)"
+                strokeWidth="3"
+              />
             </>
           ) : (
             <>
@@ -123,7 +201,6 @@ export default function Laras({ message, size = 140 }) {
             fill="none"
             strokeLinecap="round"
           />
-
         </svg>
       </div>
 

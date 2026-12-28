@@ -168,3 +168,31 @@
   visibility: visible;
   transition-delay: 0.5s;
 }
+
+@media screen and (max-width: 600px) {
+  .app-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 13px;
+  }
+
+  .card-app .option {
+    display: none;
+  }
+
+  .card-identity img {
+    width: 40px;
+  }
+
+  .description-card {
+    top: 0;
+    left: 0;
+    flex-wrap: wrap;
+    height: 100%;
+    /* background: red; */
+    display: flex;
+    white-space: normal;
+    font-size: 70%;
+    border: none;
+    align-items: center;
+  }
+}

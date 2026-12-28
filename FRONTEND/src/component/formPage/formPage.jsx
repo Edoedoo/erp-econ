@@ -3,7 +3,6 @@ import { useState, useEffect, useMemo, useRef } from "react";
 import "./formPage.css";
 
 import { FIELD_RENDERER } from "../../config/renderer/fieldsRenderer";
-
 function FormPage() {
   const layoutContext = useOutletContext();
 
@@ -27,9 +26,7 @@ function FormPage() {
   }, [action]);
 
   const [dataFormSection, setDataFormSection] = useState({});
-  const [activeSection, setActiveSection] = useState(
-    sections[0]?.key || null
-  );
+  const [activeSection, setActiveSection] = useState(sections[0]?.key || null);
 
   const [openTooltip, setOpenTooltip] = useState(null);
 
@@ -93,16 +90,15 @@ function FormPage() {
 
   useEffect(() => {
     const handleClickOutside = () => {
-      setOpenTooltip(null)
-    }
+      setOpenTooltip(null);
+    };
 
-    document.addEventListener("click", handleClickOutside)
+    document.addEventListener("click", handleClickOutside);
 
     return () => {
-      document.removeEventListener("click", handleClickOutside)
-    }
-  }, [])
-
+      document.removeEventListener("click", handleClickOutside);
+    };
+  }, []);
 
   const payload = useMemo(() => {
     return {
@@ -154,10 +150,9 @@ function FormPage() {
   ]);
   useEffect(() => {
     if (setFormData) {
-      setFormData(payload)
+      setFormData(payload);
     }
-  }, [payload, setFormData])
-
+  }, [payload, setFormData]);
 
   const renderFields = (fields = []) => {
     return fields.map((field) => {
@@ -187,11 +182,11 @@ function FormPage() {
               <span
                 className="tooltipHelp"
                 onClick={(event) => {
-                  event.stopPropagation()
+                  event.stopPropagation();
 
                   setOpenTooltip((prev) =>
                     prev === field.key ? null : field.key
-                  )
+                  );
                 }}
               >
                 ?
@@ -225,18 +220,13 @@ function FormPage() {
 
   return (
     <div className="formPage">
-
-      <div className="topHeaderForm">
-      </div>
+      <div className="topHeaderForm"></div>
 
       <div className="headerForm">
-
         <div className="headerFormLeft">
-
           <h5>{currentView?.name || "-"}</h5>
 
           <div className="nameGroup">
-
             {headerName.map((field) => {
               const Renderer = FIELD_RENDERER[field.type];
               if (!Renderer) return null;
@@ -265,11 +255,9 @@ function FormPage() {
                 />
               );
             })}
-
           </div>
 
           <div className="checkboxGroup">
-
             {headerCheckbox.map((field) => {
               const Renderer = FIELD_RENDERER[field.type];
               if (!Renderer) return null;
@@ -286,19 +274,13 @@ function FormPage() {
                 </label>
               );
             })}
-
           </div>
-
         </div>
 
-        <div className="headerFormRight">
-          {renderFields(headerMedia)}
-        </div>
-
+        <div className="headerFormRight">{renderFields(headerMedia)}</div>
       </div>
 
       <div className="sectionTabs">
-
         {sections.map((section) => (
           <button
             key={section.key}
@@ -308,7 +290,6 @@ function FormPage() {
             {section.label}
           </button>
         ))}
-
       </div>
 
       <div className="sectionForm">
@@ -325,9 +306,7 @@ function FormPage() {
             ? activeSectionData.information(dataFormSection)
             : activeSectionData?.information}
         </div>
-
       </div>
-
     </div>
   );
 }

@@ -17,13 +17,70 @@
 .header-left {
   display: flex;
   position: relative;
+  gap: 5px;
+  align-items: center;
+}
+
+.header-left img {
+  width: 25px;
+  cursor: pointer;
 }
 
 .header-center {
   display: flex;
   flex: 2;
-  position: relative;
   justify-content: start;
+  height: 100%;
+  align-items: center;
+}
+
+.menuItem {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  cursor: pointer;
+  padding: 0 10px;
+  position: relative;
+  font-size: 95%;
+}
+
+.menuItem h4 {
+  font-weight: 100;
+  font-size: 95%;
+}
+
+.menuItemActive {
+  background: var(--color-primary-active);
+}
+
+.subMenu {
+  display: flex;
+  position: absolute;
+  min-width: 180px;
+  top: 100%;
+  left: 0;
+  background: var(--color-bg-menu);
+  color: var(--color-text-main);
+  z-index: 20;
+  border-radius: 0 5px 5px 5px;
+  border: 2px solid var(--color-border);
+  border-top: none;
+  padding: 5px 0;
+  color: var(--color-text-main);
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  flex-direction: column;
+}
+
+.subMenuItem {
+  height: 100%;
+  width: 100%;
+  padding: 5px 10px;
+}
+
+.subMenuItem:hover {
+  background: var(--color-border);
 }
 
 .header-right {
@@ -68,4 +125,19 @@
 .profile-header {
   display: flex;
   align-items: center;
+}
+
+@media screen and (max-width: 767px) {
+  .header-left {
+    font-size: 85%;
+  }
+
+  .message-header:hover,
+  .profile-header:hover {
+    background: none;
+    border-radius: 5px;
+  }
+  .header-center {
+    display: none;
+  }
 }
