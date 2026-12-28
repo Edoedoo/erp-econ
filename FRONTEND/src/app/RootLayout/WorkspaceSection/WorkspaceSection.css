@@ -1,0 +1,11 @@
+.workspace-section {
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  height: 100vh;
+  padding-bottom: 10vh;
+}
+
+/* .workspace-section::-webkit-scrollbar {
+  display: none;
+} */

@@ -1,0 +1,231 @@
+.navbar-section {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg-menu);
+  padding: 0 10px;
+  position: relative;
+  max-width: 2400px;
+  width: 100%;
+  z-index: 2;
+}
+
+.top-navbar {
+  display: flex;
+  margin: 5px 0;
+}
+
+.top-navbar-title {
+  display: flex;
+  flex: 1;
+  color: var(--color-accent);
+  gap: 10px;
+}
+
+.top-navbar-search {
+  display: flex;
+  justify-content: end;
+  font-size: 13px;
+}
+
+.midle-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 5px 0;
+}
+
+.midle-navbar-btn-crud,
+.bottom-navbar-action {
+  display: flex;
+  height: 100%;
+  gap: 5px;
+  margin-right: auto;
+}
+
+.btnCrud {
+  background: var(--color-accent);
+  color: var(--color-text-light);
+  border: none;
+  padding: 4px 10px;
+  cursor: pointer;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.btnCrud:hover {
+  background: var(--color-accent-hover);
+}
+
+.midle-navbar-btn-crud-other {
+  display: flex;
+  justify-content: end;
+}
+
+.btnExport {
+  height: 20px;
+  cursor: pointer;
+}
+
+.btnExport:hover {
+  transform: scale(1.2);
+}
+
+.bottom-navbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  font-size: 14px;
+  align-items: center;
+  margin: 5px 0;
+  min-height: 20px;
+}
+
+.bottom-navbar-action {
+  gap: 20px;
+}
+
+.btnAction {
+  color: var(--color-text-secondary);
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.btnAction:hover {
+  color: var(--color-accent);
+}
+.bottom-navbar-gear {
+  font-size: 13px;
+  gap: 15px;
+  display: flex;
+  position: relative;
+  margin: auto;
+}
+
+.bottom-navbar-selected {
+  background: var(--color-text-secondary);
+  color: var(--color-text-light);
+  padding: 1px 10px;
+  border-radius: 3px;
+  display: flex;
+  position: relative;
+}
+
+.bottom-navbar-selected .clear-selected {
+  display: flex;
+  position: absolute;
+  color: var(--color-bg-menu);
+  top: -50%;
+  left: 90%;
+  background: var(--color-danger);
+  font-size: 9px;
+  font-weight: bold;
+  border-radius: 100%;
+  width: 15px;
+  height: 15px;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.bottom-navbar-btn-gear {
+  cursor: pointer;
+  height: 20px;
+  transform: rotate(0deg);
+  transition: transform 0.4s ease-in-out;
+}
+.bottom-navbar-btn-gear-active {
+  cursor: pointer;
+  height: 20px;
+  transform: rotate(90deg);
+  transition: transform 0.4s ease-in-out;
+}
+.dropdown-gear {
+  display: block;
+  position: absolute;
+  background: var(--color-border);
+  color: var(--color-text-main);
+  border-radius: 0 5px 5px 5px;
+  min-height: 100px;
+  min-width: 80px;
+  left: 110%;
+  top: 0;
+  padding: 5px 7px;
+  z-index: 99;
+}
+.dropdown-gear span {
+  display: flex;
+  flex-direction: column;
+}
+
+.bottom-navbar-vt {
+  display: flex;
+  /* background: var(--color-border); */
+  border-radius: 5px;
+  padding: 5px 0;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.bottom-navbar-vt .list,
+.bottom-navbar-vt .kanban,
+.bottom-navbar-vt .pagination img {
+  height: 17px;
+  cursor: pointer;
+}
+
+.bottom-navbar-vt .pagination,
+.bottom-navbar-vt .vt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.bottom-navbar-vt .vt {
+  position: relative;
+}
+
+.bottom-navbar-vt .pagination span {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-style: oblique;
+  opacity: 50%;
+}
+
+.bottom-navbar-vt .list:hover,
+.bottom-navbar-vt .kanban:hover,
+.bottom-navbar-vt .pagination img:hover {
+  transform: scale(1.2);
+  border-bottom: 0.5px solid var(--color-accent);
+}
+
+.tooltip-list,
+.tooltip-kanban {
+  display: flex;
+  position: absolute;
+  right: 100%;
+  bottom: 50%;
+  visibility: hidden;
+  background-color: var(--color-bg-card);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 19;
+  border: 0.4px solid var(--color-border);
+  font-size: 12px;
+  padding: 3px 10px;
+  color: var(--color-text-secondary);
+  max-width: max-content;
+}
+
+.bottom-navbar-vt .list:hover + .tooltip-list,
+.bottom-navbar-vt .kanban:hover + .tooltip-kanban {
+  visibility: visible;
+  transition-delay: 0.3s;
+}
+
+@media screen and (max-width: 767px) {
+  .btnCrud {
+    font-size: 75%;
+  }
+}

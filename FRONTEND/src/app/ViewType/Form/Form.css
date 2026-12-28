@@ -1,0 +1,439 @@
+/* =========================
+   CONTAINER FORM
+========================= */
+.form {
+  position: relative;
+  overflow: auto;
+  margin: 0 10px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+/* =========================
+   HEADER & STATUS BAR (Odoo/ERP Chevron)
+========================= */
+.form-header {
+  height: 32px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-main);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  position: relative;
+  justify-content: space-between;
+}
+
+.form-header-right {
+  display: flex;
+  flex-wrap: nowrap;
+  position: relative;
+}
+
+.form-header h4 {
+  margin: 0;
+  font-style: oblique;
+}
+
+.status {
+  position: relative;
+  right: 0;
+  height: 32px;
+  padding: 0 20px 0 30px;
+  background: var(--color-bg-main);
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
+  margin-right: -1px;
+  align-items: center;
+  display: flex;
+  font-size: 13px;
+  font-weight: 600;
+  font-style: oblique;
+}
+
+.status:first-child {
+  padding-left: 20px;
+}
+
+.status::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -14px;
+  width: 0;
+  height: 0;
+  border-top: 17px solid transparent;
+  border-bottom: 17px solid transparent;
+  border-left: 15px solid var(--color-border);
+  z-index: 2;
+}
+
+.status::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -12px;
+  width: 0;
+  height: 0;
+  border-top: 16px solid transparent;
+  border-bottom: 16px solid transparent;
+  border-left: 14px solid var(--color-bg-main);
+  z-index: 3;
+}
+
+.status.active {
+  background: var(--color-primary);
+  color: var(--color-text-light);
+  font-weight: 500;
+  border: none;
+}
+
+.status.active::after {
+  border-left-color: var(--color-primary);
+}
+
+/* =========================
+   TITLE & IMAGE BOX
+========================= */
+.form-title,
+.form-group {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 12px 20px;
+}
+
+.form-group {
+  min-height: 20vh;
+  gap: 24px;
+}
+
+.title {
+  align-items: center;
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  gap: 10px;
+  font-style: oblique;
+}
+
+.title img {
+  height: 40px;
+  cursor: pointer;
+}
+
+.title .default {
+  filter: invert(100%);
+}
+
+.title h2 {
+  margin: 0;
+  color: var(--color-text-secondary);
+  opacity: 0.7;
+}
+
+.img {
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.img span {
+  width: 90px;
+  height: 90px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-bg-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================
+   COLUMNS & FIELD ROWS
+========================= */
+.column-1,
+.column-2 {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-column {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 14px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 2px 36px 2px 10px;
+}
+
+.field-column h5 {
+  margin: 6px 0 0 0;
+  width: 32%;
+  flex-shrink: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.description {
+  font-style: italic;
+  color: var(--color-primary-light);
+  font-size: 13px;
+  padding: 3px 10px;
+  border-radius: 5px;
+  display: flex;
+  gap: 5px;
+  width: max-content;
+  margin: auto;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  border: 1px solid var(--color-border);
+}
+
+.description span {
+  color: var(--color-danger);
+  font-weight: bold;
+}
+
+.field-column .input {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 68%;
+  min-width: 0;
+}
+
+/* Label kosong bawaan struktur lama disembunyikan */
+.field-column .input > label:empty {
+  display: none;
+}
+
+/* =========================
+   INPUT CONTROLS (ERP Underline Style)
+========================= */
+.field-column .input input[type="text"],
+.field-column .input input[type="number"],
+.field-column .input input[type="date"],
+.field-column .input select,
+.field-column .input textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  line-height: 1.45;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: 5px 4px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.field-column .input input[type="number"] {
+  color: var(--color-info);
+}
+
+.field-column .input input[type="text"]:hover,
+.field-column .input input[type="number"]:hover,
+.field-column .input input[type="date"]:hover,
+.field-column .input select:hover,
+.field-column .input textarea:hover {
+  border-bottom-color: var(--color-accent);
+}
+
+.field-column .input input:focus,
+.field-column .input select:focus,
+.field-column .input textarea:focus {
+  outline: none;
+  border-bottom: 1px solid var(--color-primary-light);
+}
+
+.field-column .input textarea {
+  min-height: 76px;
+  resize: vertical;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: var(--color-bg-card);
+}
+
+.field-column .input textarea:focus {
+  border-color: var(--color-primary-light);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.field-column .input select {
+  cursor: pointer;
+  padding-right: 24px;
+}
+
+/* File input */
+.field-column .input input[type="file"] {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-main);
+  border: 1px dashed var(--color-border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.field-column .input input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 4px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-bg-card);
+  color: var(--color-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.field-column .input input[type="file"]::file-selector-button:hover {
+  background: var(--color-bg-hover);
+}
+
+/* Checkbox tunggal */
+.field-column .input input[type="checkbox"] {
+  margin: 6px 0;
+  accent-color: var(--color-info);
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+/* Radio group */
+.field-column .input .radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  min-height: 30px;
+  padding: 4px 0;
+}
+
+.field-column .input .radio-group > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.field-column .input .radio-group input[type="radio"] {
+  margin: 0;
+  accent-color: var(--color-info);
+  cursor: pointer;
+}
+
+.field-column .input .radio-group label {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-main);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Mode disabled / read-only */
+.field-column .input input:disabled,
+.field-column .input select:disabled,
+.field-column .input textarea:disabled {
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+}
+.field-column .input input:disabled:hover,
+.field-column .input select:disabled:hover,
+.field-column .input .radio-group input[type="radio"]:disabled:hover,
+.field-column .input textarea:disabled:hover {
+  border-bottom-color: var(--color-border);
+}
+
+.field-column .input .radio-group input[type="radio"]:disabled,
+.field-column .input .radio-group input[type="radio"]:disabled + label {
+  color: var(--color-text-secondary);
+  text-decoration: line-through;
+}
+
+/* =========================
+   NOTEBOOK / SHEET TABS
+========================= */
+.form-pages {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+.pages-header {
+  display: flex;
+  flex-wrap: nowrap;
+  padding: 0 20px;
+}
+
+.pages-header .title-sheet {
+  border-radius: 5px 5px 0 0;
+  padding: 8px 14px;
+  background: var(--color-bg-main);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pages-header .title-sheet:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-primary);
+}
+
+.pages-header .activee {
+  background: var(--color-bg-card);
+  border-bottom-color: var(--color-bg-card);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.pages-header .last {
+  width: 100%;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pages-header .last:hover {
+  cursor: default;
+  background: none;
+}
+
+.sheets {
+  min-height: 20vh;
+  padding: 16px 20px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .form-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .field-column {
+    padding-right: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .field-column {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .field-column h5,
+  .field-column .input {
+    width: 100%;
+  }
+}

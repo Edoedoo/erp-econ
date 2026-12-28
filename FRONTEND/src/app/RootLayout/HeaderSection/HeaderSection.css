@@ -1,0 +1,143 @@
+.header-section {
+  display: flex;
+  width: 100%;
+  background: var(--color-primary);
+  color: var(--color-text-light);
+  padding: 0 10px;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  position: fixed;
+  z-index: 100;
+  max-width: 2400px;
+  height: 34px;
+  top: 0;
+}
+
+.header-left {
+  display: flex;
+  position: relative;
+  gap: 5px;
+  align-items: center;
+}
+
+.header-left img {
+  width: 25px;
+  cursor: pointer;
+}
+
+.header-center {
+  display: flex;
+  flex: 2;
+  justify-content: start;
+  height: 100%;
+  align-items: center;
+}
+
+.menuItem {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  cursor: pointer;
+  padding: 0 10px;
+  position: relative;
+  font-size: 95%;
+}
+
+.menuItem h4 {
+  font-weight: 100;
+  font-size: 95%;
+}
+
+.menuItemActive {
+  background: var(--color-primary-active);
+}
+
+.subMenu {
+  display: flex;
+  position: absolute;
+  min-width: 180px;
+  top: 100%;
+  left: 0;
+  background: var(--color-bg-menu);
+  color: var(--color-text-main);
+  z-index: 20;
+  border-radius: 0 5px 5px 5px;
+  border: 2px solid var(--color-border);
+  border-top: none;
+  padding: 5px 0;
+  color: var(--color-text-main);
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  flex-direction: column;
+}
+
+.subMenuItem {
+  height: 100%;
+  width: 100%;
+  padding: 5px 10px;
+}
+
+.subMenuItem:hover {
+  background: var(--color-border);
+}
+
+.header-right {
+  display: flex;
+  position: relative;
+  justify-content: end;
+  font-size: 14px;
+  gap: 5px;
+  align-items: center;
+  padding: 5px 0;
+}
+
+.message-header:hover,
+.profile-header:hover {
+  background: var(--color-primary-active);
+  border-radius: 5px;
+}
+
+.header-right img {
+  height: 24px;
+}
+
+.message-header {
+  display: flex;
+  position: relative;
+}
+
+.message-header .badge-message-header {
+  position: absolute;
+  background: var(--color-danger);
+  border-radius: 100%;
+  width: 15px;
+  height: 15px;
+  font-size: 9px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  top: -3px;
+  left: -3px;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+}
+
+@media screen and (max-width: 767px) {
+  .header-left {
+    font-size: 85%;
+  }
+
+  .message-header:hover,
+  .profile-header:hover {
+    background: none;
+    border-radius: 5px;
+  }
+  .header-center {
+    display: none;
+  }
+}
