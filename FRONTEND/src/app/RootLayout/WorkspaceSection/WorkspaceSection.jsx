@@ -32,7 +32,6 @@ function WorkspaceSection({ vt, vtDefault, goPath }) {
     list: List,
     form: Form,
   };
-
   const ViewType = registry[vt || vtDefault];
   if (!component) {
     console.warn("component undefined");

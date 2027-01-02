@@ -18,8 +18,8 @@ const FIELD_VIEWS = {
       type="number"
       name={field.key}
       value={
-        (allValue.typeUom === "reference" && field.key === "ratioUom") ||
-        (allValue.typeUom === "equal" && field.key === "ratioUom")
+        (allValue.type === "reference" && field.key === "ratio") ||
+        (allValue.type === "equal" && field.key === "ratio")
           ? 1
           : value ?? ""
       }
@@ -28,8 +28,8 @@ const FIELD_VIEWS = {
       max={field.max}
       step={field.step}
       disabled={
-        ((allValue.typeUom === "reference" && field.key === "ratioUom") ||
-          (allValue.typeUom === "equal" && field.key === "ratioUom")) ??
+        ((allValue.type === "reference" && field.key === "ratio") ||
+          (allValue.type === "equal" && field.key === "ratio")) ??
         true
       }
       onChange={(e) => onChange(field, e)}
@@ -54,21 +54,26 @@ const FIELD_VIEWS = {
       disabled={disabled}
       onChange={(e) => onChange(field, e)}
     >
-      <option value="">{field.placeholder ?? "select ..."}</option>
+      {mode === "edit" && (
+        <>
+          <option value={value}>{field.placeholder ?? value}</option>
+          {(field.options ?? [])
+            .filter((f) => f.value !== value)
+            .map((opt) => (
+              <option key={String(opt.value)} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+        </>
+      )}
       {mode === "create" && (
         <>
+          <option value="">{field.placeholder ?? "select ..."}</option>
           {(field.options ?? []).map((opt) => (
             <option key={String(opt.value)} value={opt.value}>
               {opt.label}
             </option>
           ))}
-        </>
-      )}
-      {mode === "edit" && (
-        <>
-          <option value={"tester1"}>Tester1</option>
-          <option value={"tester2"}>Tester2</option>
-          <option value={"tester3"}>Tester3</option>
         </>
       )}
     </select>
@@ -83,28 +88,36 @@ const FIELD_VIEWS = {
       onChange={(e) => onChange(field, e)}
     />
   ),
-  radio: (field, value, onChange, disabled, allValue, mode) => (
-    <div className="radio-group">
-      {(field.options ?? []).map((opt, idx) => {
-        const optionId = `${field.key}-${idx}`;
-        return (
-          <span key={String(opt.value)}>
-            <input
-              id={optionId}
-              type="radio"
-              name={field.key}
-              checked={value === opt.value}
-              disabled={
-                (allValue.categoryUom === "" && field.key === "typeUom") ?? true
-              }
-              onChange={() => onChange(field, opt.value)}
-            />
-            <label htmlFor={optionId}>{opt.label}</label>
-          </span>
-        );
-      })}
-    </div>
-  ),
+  radio: (field, value, onChange, disabled, allValue, mode, reference) => {
+    return (
+      <div className="radio-group">
+        {(field.options ?? []).map((opt, idx) => {
+          const optionId = `${field.key}-${idx}`;
+          const isDisabled =
+            opt.value === "reference"
+              ? { ...opt, disabled: reference === true ? true : false }
+              : opt;
+          return (
+            <span key={String(opt.value)}>
+              <input
+                id={optionId}
+                type="radio"
+                name={field.key}
+                checked={value === opt.value}
+                disabled={
+                  ((allValue.category === "" && field.key === "type") ??
+                    true) ||
+                  isDisabled.disabled
+                }
+                onChange={() => onChange(field, opt.value)}
+              />
+              <label htmlFor={optionId}>{opt.label}</label>
+            </span>
+          );
+        })}
+      </div>
+    );
+  },
   date: (field, value, onChange, disabled, allValue, mode) => (
     <input
       id={field.key}
@@ -135,13 +148,13 @@ export function FieldRenderer({
   isReadOnly,
   allValue,
   mode,
+  reference,
 }) {
   const view = FIELD_VIEWS[field.typeInput] ?? FIELD_VIEWS.text;
   const disabled = isReadOnly || Boolean(field.disabled);
-
   return (
     <>
-      {view(field, value, onChange, disabled, allValue, mode)}
+      {view(field, value, onChange, disabled, allValue, mode, reference)}
       {field.typeInput !== "radio" && <label htmlFor={field.key}></label>}
     </>
   );

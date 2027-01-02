@@ -1,14 +1,87 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useMemo, useCallback, memo } from "react";
 import "./List.css";
 import { selected } from "../../../helper/selected/selectedEngine";
 import { params } from "../../../helper/paramsQuery";
 
+import EmptyState from "../../../component/emptyState/emptyState";
+
+const HeadList = memo(function Headlist({
+  thead,
+  hasSelection,
+  isAllChecked,
+  handleSelectAll,
+}) {
+  return (
+    <tr>
+      <th className={`checkbox${hasSelection ? "-active" : ""}`}>
+        <input
+          type="checkbox"
+          className="checkbox-input"
+          checked={isAllChecked}
+          onChange={handleSelectAll}
+        />
+      </th>
+
+      {thead?.map((h) => (
+        <th key={h.key}>{h.label}</th>
+      ))}
+
+      <th className="row-spacer"></th>
+    </tr>
+  );
+});
+
+const ListRow = memo(function ListRow({
+  row,
+  thead,
+  isSelected,
+  hasSelection,
+  onSelect,
+  onPointerDown,
+  onPointerUpOrLeave,
+  onClick,
+}) {
+  return (
+    <>
+      <tr
+        className={isSelected ? "row-selected" : ""}
+        onPointerDown={() => onPointerDown(row)}
+        onPointerUp={onPointerUpOrLeave}
+        onPointerLeave={onPointerUpOrLeave}
+        onContextMenu={(e) => e.preventDefault()}
+        onClick={() => onClick(row)}
+      >
+        <td className={`checkbox${hasSelection ? "-active" : ""}`}>
+          <input
+            type="checkbox"
+            className="checkbox-input"
+            checked={isSelected}
+            onClick={(e) => e.stopPropagation()}
+            onChange={() => onSelect(row)}
+          />
+        </td>
+
+        {thead?.map((h) => (
+          <td key={h.key}>{row[h.key]}</td>
+        ))}
+
+        <td className="row-spacer"></td>
+      </tr>
+    </>
+  );
+});
+
 function List({ component }) {
-  const [selectedData, setSelectedData] = useState(selected.get());
+  const [selectedData, setSelectedData] = useState(() => selected.get());
+  const selectedDataRef = useRef(selectedData);
   const timerRef = useRef(null);
   const longPressRef = useRef(false);
-  const thead = component.thead;
-  const data = component.data;
+  const thead = component?.thead;
+  const data = component?.data;
+  const totalCols = (thead?.length ?? 0) + 2;
+  useEffect(() => {
+    selectedDataRef.current = selectedData;
+  }, [selectedData]);
 
   useEffect(() => {
     const unsubscribe = selected.subscribe(setSelectedData);
@@ -18,130 +91,124 @@ function List({ component }) {
     };
   }, []);
 
-  const isChecked = (row) => selectedData.some((item) => item.id === row.id);
+  const selectedIds = useMemo(
+    () => new Set(selectedData.map((item) => item.id)),
+    [selectedData]
+  );
 
-  const isAllChecked = data?.length > 0 && data.every((row) => isChecked(row));
+  const isAllChecked = useMemo(
+    () =>
+      Array.isArray(data) &&
+      data.length > 0 &&
+      data.every((row) => selectedIds.has(row.id)),
+    [data, selectedIds]
+  );
 
-  const handleSelect = (row) => {
-    if (isChecked(row)) {
-      selected.remove(row.id);
-    } else {
-      selected.push(row);
-    }
-  };
-
-  const handleSelectAll = () => {
-    if (isAllChecked) {
-      selected.clear();
-    } else {
-      selected.set(data);
-    }
-  };
-
-  const clearLongPressTimer = () => {
+  const clearLongPressTimer = useCallback(() => {
     if (timerRef.current) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
     }
-  };
+  }, []);
 
-  const handlePointerDown = (row) => {
-    longPressRef.current = false;
-    clearLongPressTimer();
+  const handleSelect = useCallback((row) => {
+    const exists = selectedDataRef.current.some((item) => item.id === row.id);
+    if (exists) {
+      selected.remove(row.id);
+    } else {
+      selected.push(row);
+    }
+  }, []);
 
-    if (selectedData.length === 0) {
+  const handleSelectAll = useCallback(() => {
+    if (isAllChecked) {
+      selected.clear();
+    } else if (Array.isArray(data)) {
+      selected.set(data);
+    }
+  }, [isAllChecked, data]);
+
+  const handlePointerDown = useCallback(
+    (row) => {
       longPressRef.current = false;
       clearLongPressTimer();
-      timerRef.current = setTimeout(() => {
-        longPressRef.current = true;
-        selected.push(row);
-      }, 500);
-    }
-  };
 
-  const handlePointerUpOrLeave = () => {
+      if (selectedDataRef.current.length === 0) {
+        timerRef.current = setTimeout(() => {
+          longPressRef.current = true;
+          selected.push(row);
+        }, 500);
+      }
+    },
+    [clearLongPressTimer]
+  );
+
+  const handlePointerUpOrLeave = useCallback(() => {
     clearLongPressTimer();
-  };
+  }, [clearLongPressTimer]);
 
-  const goForm = (row) => {
-    params.vt("form");
-    params.mode("edit");
-    params.id(row.id);
-  };
+  const handleClick = useCallback(
+    (row) => {
+      if (longPressRef.current) {
+        longPressRef.current = false;
+        return;
+      }
 
-  const handleClick = (row) => {
-    if (longPressRef.current) {
-      longPressRef.current = false;
-      return;
-    }
+      if (selectedDataRef.current.length > 0) {
+        handleSelect(row);
+        return;
+      }
 
-    if (selectedData.length > 0) {
-      handleSelect(row);
-      return;
-    }
-    goForm(row);
-  };
+      params.vt("form");
+      params.mode("edit");
+      params.id(row.id);
+    },
+    [handleSelect]
+  );
+
   const hasSelection = selectedData.length > 0;
-
   return (
     <div className={`workspace-list ${hasSelection ? "has-selection" : ""}`}>
       <table
         style={{
-          "--col-count": thead?.length,
+          "--col-count": thead?.length ?? 0,
         }}
       >
         <thead>
-          <tr>
-            <th
-              className={`checkbox${selectedData.length > 0 ? "-active" : ""}`}
-            >
-              <input
-                type="checkbox"
-                className="checkbox-input"
-                checked={isAllChecked}
-                onChange={handleSelectAll}
-              />
-            </th>
-
-            {thead?.map((h) => (
-              <th key={h.key}>{h.label}</th>
-            ))}
-
-            <th className="row-spacer"></th>
-          </tr>
+          <HeadList
+            thead={thead}
+            hasSelection={hasSelection}
+            isAllChecked={isAllChecked}
+            handleSelectAll={handleSelectAll}
+          />
         </thead>
         <tbody>
-          {data?.map((b) => (
-            <tr
-              key={b.id}
-              className={isChecked(b) ? "row-selected" : ""}
-              onPointerDown={() => handlePointerDown(b)}
-              onPointerUp={handlePointerUpOrLeave}
-              onPointerLeave={handlePointerUpOrLeave}
-              onContextMenu={(e) => e.preventDefault()}
-              onClick={() => handleClick(b)}
-            >
-              <td
-                className={`checkbox${
-                  selectedData.length > 0 ? "-active" : ""
-                }`}
-              >
-                <input
-                  type="checkbox"
-                  className="checkbox-input"
-                  checked={isChecked(b)}
-                  onClick={(e) => e.stopPropagation()}
-                  onChange={() => handleSelect(b)}
+          {!data?.length ? (
+            <tr className="emptyState-row">
+              <td colSpan={totalCols} className="emptyState-cell">
+                <EmptyState
+                  error="200"
+                  code="OK"
+                  message="data belum ada yang ditambahkan ..."
+                  member="akasa"
                 />
               </td>
-
-              {thead.map((h) => (
-                <td key={h.key}>{b[h.key]}</td>
-              ))}
-
-              <td className="row-spacer"></td>
             </tr>
-          ))}
+          ) : (
+            data.map((b) => (
+              <ListRow
+                key={b.id}
+                row={b}
+                thead={thead}
+                isSelected={selectedIds.has(b.id)}
+                hasSelection={hasSelection}
+                onSelect={handleSelect}
+                onPointerDown={handlePointerDown}
+                onPointerUpOrLeave={handlePointerUpOrLeave}
+                onClick={handleClick}
+              />
+            ))
+          )}
         </tbody>
       </table>
     </div>

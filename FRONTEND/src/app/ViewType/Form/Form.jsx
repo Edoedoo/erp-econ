@@ -13,16 +13,18 @@ import {
   createFieldChangeHandler,
 } from "../../../helper/formField/formFieldHelper";
 import { FieldRenderer } from "../../../helper/formField/fieldRenderer";
-function Form({ vt }) {
+
+function Form({ vt, component }) {
   const [favorite, setFavorite] = useState(false);
   const [, setRender] = useState(0);
-
   const layoutForm = engineLayoutFormHarbor?.()?.getState?.().layout;
   const fieldsForm = engineFieldsFormHarbor?.()?.getState?.().fields;
 
+  const valueDetail = component.data.find((i) => i.id === params.id());
   const [formValues, setFormValues] = useState(() =>
-    getInitialFormValues(fieldsForm)
+    valueDetail === undefined ? getInitialFormValues(fieldsForm) : valueDetail
   );
+  // console.log(valueDetail);
   const handleFieldChange = createFieldChangeHandler(setFormValues);
   const handleMode = fieldsForm.modeForm();
   useEffect(() => {
@@ -39,14 +41,21 @@ function Form({ vt }) {
   }, []);
   useEffect(() => {
     if (fieldsForm && Object.keys(fieldsForm).length > 0) {
-      setFormValues(getInitialFormValues(fieldsForm));
+      valueDetail === undefined
+        ? setFormValues(getInitialFormValues(fieldsForm))
+        : setFormValues(valueDetail);
     }
   }, [fieldsForm]);
+
+  const reference = component.data.find(
+    (ref) => ref.category === formValues.category && ref.type === "reference"
+  );
 
   const renderField = (field) => {
     if (!field || typeof FieldRenderer !== "function") {
       return <span className="field-loading">Loading field...</span>;
     }
+
     return (
       <FieldRenderer
         field={field}
@@ -54,9 +63,11 @@ function Form({ vt }) {
         allValue={formValues}
         onChange={handleFieldChange}
         mode={handleMode}
+        reference={Boolean(reference)}
       />
     );
   };
+
   return (
     <div className="form">
       {layoutForm.layoutStatusBar && (
@@ -127,10 +138,10 @@ function Form({ vt }) {
       <span className="description">
         <span> * </span>
         {fieldsForm.description({
-          uom: formValues.uomName,
-          type: formValues.typeUom,
-          ratio: formValues.ratioUom,
-          reference: "gram",
+          uom: formValues.uom,
+          type: formValues.type,
+          ratio: formValues.ratio,
+          reference: reference?.uom === undefined ? "" : reference?.uom,
         })}
       </span>
 

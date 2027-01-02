@@ -67,16 +67,10 @@ function NavbarSection({ title = "", layout = {}, goPath, vt }) {
               ))}
           </div>
         )}
-        {vt === "form" ? (
-          false
-        ) : (
-          <>
-            {layout.navbarExport && (
-              <div className="midle-navbar-btn-crud-other">
-                <img className="btnExport" src={exportt} alt="" />
-              </div>
-            )}
-          </>
+        {layout.navbarExport && (
+          <div className="midle-navbar-btn-crud-other">
+            <img className="btnExport" src={exportt} alt="" />
+          </div>
         )}
       </div>
 

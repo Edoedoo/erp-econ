@@ -12,6 +12,7 @@
 .top-navbar {
   display: flex;
   margin: 5px 0;
+  position: relative;
 }
 
 .top-navbar-title {
@@ -19,12 +20,16 @@
   flex: 1;
   color: var(--color-accent);
   gap: 10px;
+  min-height: 40px;
+  align-items: center;
 }
 
 .top-navbar-search {
   display: flex;
   justify-content: end;
   font-size: 13px;
+  position: absolute;
+  right: 0;
 }
 
 .midle-navbar {
@@ -161,11 +166,11 @@
 
 .bottom-navbar-vt {
   display: flex;
-  /* background: var(--color-border); */
   border-radius: 5px;
   padding: 5px 0;
   gap: 10px;
   margin-left: auto;
+  z-index: 10;
 }
 
 .bottom-navbar-vt .list,

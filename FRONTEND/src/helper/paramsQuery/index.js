@@ -29,6 +29,18 @@ const clearAllParams = () => {
   updateHistory(new URLSearchParams());
 };
 
+window.addEventListener("popstate", (e) => {
+  if (!e.isTrusted) return;
+
+  if (window.location.search) {
+    window.history.replaceState(
+      window.history.state,
+      "",
+      window.location.pathname
+    );
+  }
+});
+
 export const params = {
   delete: clearAllParams,
   id: (value) => engine("id", value),

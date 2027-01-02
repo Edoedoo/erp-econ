@@ -14,7 +14,7 @@ export const initComponentInventaryDashboard = {
   id: "inventory_dashboard",
   route: "/inventory/dashboard",
   vt: params.vt,
-  vtDefault: "list",
+  vtDefault: "kanban",
   view: "dashboard",
   component: {},
 };

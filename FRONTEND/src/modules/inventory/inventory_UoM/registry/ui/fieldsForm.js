@@ -6,25 +6,28 @@ export const fieldsForm = {
   statusBarForm: [],
   column1: [
     {
-      key: "uomName",
+      key: "uom",
       label: "Unit of Measure",
       typeInput: "text",
       placeholder: "e.g. Units",
       defaultValue: "",
     },
     {
-      key: "categoryUom",
+      key: "category",
       label: "Category UoM",
       typeInput: "select",
       defaultValue: "",
       options: [
-        { label: "Quantity", value: "qty" },
-        { label: "Weight", value: "weight" },
+        { label: "working time", value: "working time" },
+        { label: "weight", value: "weight" },
+        { label: "unit", value: "unit" },
+        { label: "length", value: "length" },
+        { label: "volume", value: "volume" },
       ],
     },
 
     {
-      key: "typeUom",
+      key: "type",
       label: "Type UoM",
       typeInput: "radio",
       defaultValue: "equal",
@@ -38,7 +41,7 @@ export const fieldsForm = {
   ],
   column2: [
     {
-      key: "ratioUom",
+      key: "ratio",
       label: "Ratio",
       typeInput: "number",
       min: 0,
